@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Raw source data: keep local unless redistribution is approved
+data/raw/
+
+# Rebuildable processed datasets
+data/processed/curated/
+
+# Generated review/audit exports
+data/processed/review/
+data/processed/*.csv
+
+# Generated reports and audit outputs
+reports/*.csv
+
+# Local editor state
+.vscode/
