@@ -264,7 +264,11 @@ Active development.
 
 
 
-This project is intended for educational, research, and analytical purposes. It does not constitute investment advice or a recommendation to buy or sell securities.
+This project is intended for educational, research, and analytical purposes. It does not constitute investment advice or a recommenda## Project Architecture
+
+
+
+!\[Project Architecture](docs/project-architecture.png)tion to buy or sell securities.
 
 
 
