@@ -131,4 +131,34 @@ def icr_warning(icr):
         return False
 
     return icr < 1.5
+def pre_tax_margin(profit_before_tax, sales):
+    """Profit before tax as a percentage of sales."""
+    result = safe_divide(profit_before_tax, sales)
+    return result * 100 if result is not None else None
+
+
+def reported_tax_rate(profit_before_tax, tax_percentage):
+    """Return reported tax percentage when available."""
+    if profit_before_tax is None or tax_percentage is None:
+        return None
+    if profit_before_tax <= 0:
+        return None
+    return tax_percentage
+
+
+def liabilities_to_assets(total_liabilities, total_assets):
+    """Total liabilities as a percentage of total assets."""
+    result = safe_divide(total_liabilities, total_assets)
+    return result * 100 if result is not None else None
+
+
+def borrowings_to_assets(borrowings, total_assets):
+    """Borrowings as a percentage of total assets."""
+    result = safe_divide(borrowings, total_assets)
+    return result * 100 if result is not None else None
+
+
+def fixed_asset_turnover(sales, fixed_assets):
+    """Sales generated per unit of fixed assets."""
+    return safe_divide(sales, fixed_assets)
 
