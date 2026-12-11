@@ -161,4 +161,44 @@ def borrowings_to_assets(borrowings, total_assets):
 def fixed_asset_turnover(sales, fixed_assets):
     """Sales generated per unit of fixed assets."""
     return safe_divide(sales, fixed_assets)
+def expense_ratio(expenses, sales):
+    """Expenses as a percentage of sales."""
+    result = safe_divide(expenses, sales)
+    return result * 100 if result is not None else None
 
+
+def other_income_contribution(other_income, profit_before_tax):
+    """Other income as a percentage of profit before tax."""
+    result = safe_divide(other_income, profit_before_tax)
+    return result * 100 if result is not None else None
+
+
+def depreciation_intensity(depreciation, sales):
+    """Depreciation as a percentage of sales."""
+    result = safe_divide(depreciation, sales)
+    return result * 100 if result is not None else None
+
+
+def equity_multiplier(total_assets, equity_capital, reserves):
+    """Assets divided by total equity."""
+    if equity_capital is None or reserves is None:
+        return None
+
+    equity = equity_capital + reserves
+
+    if equity <= 0:
+        return None
+
+    return safe_divide(total_assets, equity)
+
+
+def cwip_intensity(cwip, total_assets):
+    """Capital work-in-progress as a percentage of total assets."""
+    result = safe_divide(cwip, total_assets)
+    return result * 100 if result is not None else None
+
+
+def cfo_margin(operating_cash_flow, sales):
+    """Operating cash flow as a percentage of sales."""
+    result = safe_divide(operating_cash_flow, sales)
+    return result * 100 if result is not None else None

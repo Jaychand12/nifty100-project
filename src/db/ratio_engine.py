@@ -14,6 +14,12 @@ from src.analytics.ratios import (
     liabilities_to_assets,
     borrowings_to_assets,
     fixed_asset_turnover,
+    expense_ratio,
+    other_income_contribution,
+    depreciation_intensity,
+    equity_multiplier,
+    cwip_intensity,
+    cfo_margin,
 )
 
 from src.analytics.cashflow import (
@@ -53,6 +59,8 @@ def build_ratio_engine():
                 GROUP BY company_id, year
             )
             SELECT
+                p.expenses,
+                p.depreciation,
                 p.company_id,
                 p.year,
                 p.sales,
@@ -66,6 +74,7 @@ def build_ratio_engine():
                 b.borrowings,
                 b.total_liabilities,
                 b.fixed_assets,
+                b.cwip,
                 b.total_assets,
                 cf.cf_count,
                 cf.cfo,
@@ -147,6 +156,16 @@ def build_ratio_engine():
                 rounded(fcf),
                 rounded(cfo_pat),
                 rounded(capex_pct),
+                                rounded(expense_ratio(r["expenses"], sales)),
+                rounded(other_income_contribution(
+                    r["other_income"], r["profit_before_tax"]
+                )),
+                rounded(depreciation_intensity(r["depreciation"], sales)),
+                rounded(equity_multiplier(
+                    r["total_assets"], r["equity_capital"], r["reserves"]
+                )),
+                rounded(cwip_intensity(r["cwip"], r["total_assets"])),
+                rounded(cfo_margin(cfo, sales)),
                 rounded(fcf_pct),
                 cf_status,
                 "OK" if r["total_assets"] is not None
@@ -173,6 +192,12 @@ def build_ratio_engine():
                 cfo_to_pat_ratio REAL,
                 capex_intensity_pct REAL,
                 fcf_conversion_pct REAL,
+                expense_ratio_pct REAL,
+                other_income_contribution_pct REAL,
+                depreciation_intensity_pct REAL,
+                equity_multiplier REAL,
+                cwip_intensity_pct REAL,
+                cfo_margin_pct REAL,
                 cashflow_quality_status TEXT,
                 calculation_status TEXT,
                 UNIQUE(company_id, year)
@@ -189,6 +214,12 @@ def build_ratio_engine():
             "free_cash_flow_cr": "REAL",
             "cfo_to_pat_ratio": "REAL",
             "capex_intensity_pct": "REAL",
+           "expense_ratio_pct": "REAL",
+            "other_income_contribution_pct": "REAL",
+            "depreciation_intensity_pct": "REAL",
+            "equity_multiplier": "REAL",
+            "cwip_intensity_pct": "REAL",
+            "cfo_margin_pct": "REAL",
             "fcf_conversion_pct": "REAL",
             "cashflow_quality_status": "TEXT",
         }
@@ -208,11 +239,18 @@ def build_ratio_engine():
                 debt_to_equity, interest_coverage, asset_turnover,
                 liabilities_to_assets_pct, borrowings_to_assets_pct,
                 fixed_asset_turnover, free_cash_flow_cr,
+                expense_ratio_pct,
+                other_income_contribution_pct,
+                depreciation_intensity_pct,
+                equity_multiplier,
+                cwip_intensity_pct,
+                cfo_margin_pct,
                 cfo_to_pat_ratio, capex_intensity_pct,
                 fcf_conversion_pct, cashflow_quality_status,
                 calculation_status
             ) VALUES (
-                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             )
             ON CONFLICT(company_id, year) DO UPDATE SET
                 net_profit_margin_pct=excluded.net_profit_margin_pct,
@@ -227,6 +265,12 @@ def build_ratio_engine():
                 liabilities_to_assets_pct=excluded.liabilities_to_assets_pct,
                 borrowings_to_assets_pct=excluded.borrowings_to_assets_pct,
                 fixed_asset_turnover=excluded.fixed_asset_turnover,
+                expense_ratio_pct=excluded.expense_ratio_pct,
+                other_income_contribution_pct=excluded.other_income_contribution_pct,
+                depreciation_intensity_pct=excluded.depreciation_intensity_pct,
+                equity_multiplier=excluded.equity_multiplier,
+                cwip_intensity_pct=excluded.cwip_intensity_pct,
+                cfo_margin_pct=excluded.cfo_margin_pct,
                 free_cash_flow_cr=excluded.free_cash_flow_cr,
                 cfo_to_pat_ratio=excluded.cfo_to_pat_ratio,
                 capex_intensity_pct=excluded.capex_intensity_pct,
