@@ -10,3 +10,5 @@ reportlab
 pytest
 pytest-cov
 python-dotenv
+
+PyYAML
