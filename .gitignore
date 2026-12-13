@@ -2,7 +2,11 @@
 __pycache__/
 *.pyc
 .env
+# Ignore databases by default
 *.db
+
+# Allow the N100 project database
+!db/nifty100.db
 .pytest_cache/
 .coverage
 htmlcov/
