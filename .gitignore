@@ -22,3 +22,9 @@ reports/*.csv
 
 # Local editor state
 .vscode/
+
+# Generated reports
+reports/*.xlsx
+
+# Configuration backups
+*.bak
