@@ -41,7 +41,7 @@ def test_company_count():
             "SELECT COUNT(*) FROM companies"
         ).fetchone()[0]
 
-    assert count == 92
+    assert count == 100
 
 
 def test_database_integrity():

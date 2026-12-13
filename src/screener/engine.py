@@ -155,7 +155,7 @@ def load_screener_data(db_path=DEFAULT_DB):
 
         if derived_col in data.columns:
             data[col] = data[col].combine_first(data[derived_col])
-            data.drop(columns=[derived_col], inplace=True)
+            data = data.drop(columns=[derived_col])
 
     data = data.merge(pnl, on="company_id", how="left")
     data = data.merge(market, on="company_id", how="left")
@@ -246,7 +246,10 @@ def apply_filters(data, thresholds, config_path=DEFAULT_CONFIG):
     )
     ascending = sort_settings.get("ascending", False)
 
-    if sort_column not in result.columns:
+    if (
+    sort_column not in result.columns
+    or result[sort_column].isna().all()
+):
         sort_column = "company_id"
 
     result = result.sort_values(
@@ -265,3 +268,26 @@ def run_screener(
 ):
     data = load_screener_data(db_path)
     return apply_filters(data, thresholds, config_path)
+def run_screener_preset(
+    preset_name,
+    db_path=DEFAULT_DB,
+    config_path=DEFAULT_CONFIG,
+):
+    """Run the screener using a predefined YAML preset."""
+    config = load_config(config_path)
+
+    presets = config.get("presets", {})
+
+    if preset_name not in presets:
+        available = ", ".join(presets.keys())
+        raise ValueError(
+            f"Unknown preset '{preset_name}'. Available presets: {available}"
+        )
+
+    thresholds = presets[preset_name]["thresholds"]
+
+    return run_screener(
+        thresholds,
+        db_path=db_path,
+        config_path=config_path,
+    )

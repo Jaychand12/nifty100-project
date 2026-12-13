@@ -73,3 +73,54 @@ settings:
   default_sort:
     column: composite_quality_score
     ascending: false
+presets:
+  quality_growth:
+    name: Quality Growth
+    description: Companies with strong profitability and consistent growth.
+    thresholds:
+      roe_min: 15
+      revenue_cagr_5yr_min: 10
+      pat_cagr_5yr_min: 10
+      opm_min: 15
+
+  debt_conscious:
+    name: Debt-Conscious
+    description: Companies with relatively low leverage and strong interest coverage.
+    thresholds:
+      debt_to_equity_max: 0.5
+      icr_min: 3
+      fcf_min: 0
+
+  cash_generators:
+    name: Cash Generators
+    description: Companies generating positive free cash flow with profitability.
+    thresholds:
+      fcf_min: 0
+      roe_min: 13
+      net_profit_min: 0
+
+  profitable_growth:
+    name: Profitable Growth
+    description: Companies combining profitability with revenue and earnings growth.
+    thresholds:
+      roe_min: 12
+      revenue_cagr_5yr_min: 8
+      pat_cagr_5yr_min: 8
+      net_profit_min: 0
+
+  operational_efficiency:
+    name: Operational Efficiency
+    description: Companies with operating margins and asset utilization.
+    thresholds:
+      opm_min: 12
+      asset_turnover_min: 0.5
+      roe_min: 10
+
+  balanced_quality:
+    name: Balanced Quality
+    description: Balanced profitability, cash generation, and leverage.
+    thresholds:
+      roe_min: 12
+      opm_min: 10
+      fcf_min: 0
+      debt_to_equity_max: 1

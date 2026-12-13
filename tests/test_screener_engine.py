@@ -55,3 +55,23 @@ def test_disabled_market_cap_filter_raises_error():
 def test_unknown_filter_raises_error():
     with pytest.raises(ValueError, match="Unknown filter"):
         apply_filters(sample_data(), {"unknown_filter": 10})
+from src.screener.engine import load_config, run_screener_preset
+
+
+def test_six_presets_are_configured():
+    config = load_config()
+    assert len(config["presets"]) == 6
+
+
+def test_all_presets_run():
+    preset_names = load_config()["presets"].keys()
+
+    for preset_name in preset_names:
+        result = run_screener_preset(preset_name)
+        assert isinstance(result, pd.DataFrame)
+        assert "company_id" in result.columns
+
+
+def test_unknown_preset_raises_error():
+    with pytest.raises(ValueError, match="Unknown preset"):
+        run_screener_preset("invalid_preset")
