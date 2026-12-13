@@ -1,0 +1,90 @@
+company_id,company_name,broad_sector,year,market_cap_crore,enterprise_value_crore,pe_ratio,pb_ratio,ev_ebitda,dividend_yield_pct,valuation_flags
+ABB,Abbott India Ltd,Industrials,2024,1536236.24,1619349.16,75.58,4.48,12.63,0.96,High P/E
+ADANIENSOL,Adani Energy Solutions Ltd,Energy,2024,348517.36,439276.19,58.5,9.05,14.83,1.65,High P/E; High P/B
+ADANIENT,Adani Enterprises Ltd,Industrials,2024,187927.97,191237.75,58.87,10.41,33.01,0.83,High P/E; High P/B; High EV/EBITDA
+ADANIPORTS,"Adani Ports & Special Economic Zone Ltd
+",Industrials,2024,675598.01,611165.74,48.9,2.31,31.76,1.16,High EV/EBITDA
+ADANIPOWER,Adani Power Ltd,Energy,2024,1372183.55,1357949.64,44.57,9.91,24.76,1.65,High P/B
+AMBUJACEM,Ambuja Cements Ltd,Materials,2024,1281411.04,1198290.68,55.62,9.21,27.67,3.1,High P/E; High P/B
+ASIANPAINT,"Asian Paints
+Indian Multi-National Paint and Coating Manufacturing Company",Materials,2024,2126725.18,2475080.63,73.37,3.9,23.94,2.42,High P/E
+ATGL,Adani Total Gas Ltd,Energy,2024,1535602.41,1925338.89,56.96,5.76,28.93,0.51,High P/E
+BAJAJ-AUTO,Bajaj Auto Ltd,Consumer Discretionary,2024,653817.3,679803.97,29.91,9.83,20.14,3.59,High P/B
+BAJAJFINSV,Bajaj Finserv Ltd,Financials,2024,1905112.17,1807796.2,15.07,6.08,39.72,2.56,High EV/EBITDA
+BAJAJHLDNG,Bajaj Holdings & Investment Ltd,Financials,2024,2191568.13,2726439.01,37.73,9.38,27.47,3.37,High P/B
+BAJFINANCE,Bajaj Finance Ltd,Financials,2024,2473271.58,2632574.41,69.2,4.11,15.96,0.27,High P/E; Low Dividend Yield
+BEL,Bharat Electronics Ltd,Industrials,2024,1354781.06,1259877.04,17.89,9.22,23.14,0.76,High P/B
+BHARTIARTL,Bharti Airtel Ltd,Communication Services,2024,378605.83,429972.49,63.78,6.28,39.71,1.02,High P/E; High EV/EBITDA
+BHEL,"Bharat Heavy Electricals Limited
+",Industrials,2024,540053.85,682460.17,29.8,11.43,21.59,4.04,High P/B
+BOSCHLTD,Bosch Ltd,Consumer Discretionary,2024,2599556.05,2628370.51,58.43,6.47,16.07,4.23,High P/E
+BPCL,Bharat Petroleum Corporation Ltd,Energy,2024,468662.13,606487.07,68.15,0.72,26.59,1.15,High P/E
+BRITANNIA,Britannia Industries Ltd,Consumer Staples,2024,324745.74,376568.58,63.91,4.26,33.95,1.88,High P/E; High EV/EBITDA
+CANBK,Canara Bank,Financials,2024,496415.88,483983.21,36.74,12.61,25.23,3.81,High P/B
+CHOLAFIN,Cholamandalam Investment & Finance Company Ltd,Financials,2024,971931.96,1024979.49,16.79,10.36,13.52,2.83,High P/B
+CIPLA,"Cipla Ltd
+",Healthcare,2024,439803.15,562931.78,59.75,5.93,33.7,0.12,High P/E; High EV/EBITDA; Low Dividend Yield
+COALINDIA,Coal India Ltd,Materials,2024,454024.84,574785.39,34.27,14.75,25.15,4.38,High P/B
+DABUR,Dabur India Ltd,Consumer Staples,2024,56521.84,67755.32,50.95,13.59,12.02,3.42,High P/E; High P/B
+DIVISLAB,Divis Laboratories Ltd,Healthcare,2024,1615028.67,1501836.03,69.95,12.34,31.81,1.39,High P/E; High P/B; High EV/EBITDA
+DLF,DLF Ltd,Real Estate,2024,1381712.03,1248409.43,46.26,14.32,10.41,2.58,High P/B
+DMART,Avenue Supermarts Ltd,Consumer Discretionary,2024,3053088.97,3624591.94,72.53,11.71,36.84,1.94,High P/E; High P/B; High EV/EBITDA
+DRREDDY,Dr Reddys Laboratories Ltd,Healthcare,2024,2441803.28,2725256.67,11.73,10.19,14.56,0.09,High P/B; Low Dividend Yield
+EICHERMOT,Eicher Motors Ltd,Consumer Discretionary,2024,222391.83,234358.89,15.62,13.61,19.29,4.41,High P/B
+GAIL,GAIL (India) Ltd,Energy,2024,1531867.57,1613856.89,25.84,9.54,33.07,0.31,High P/B; High EV/EBITDA; Low Dividend Yield
+GODREJCP,Godrej Consumer Products Ltd,Consumer Staples,2024,1327797.2,1350416.57,33.59,8.07,23.55,3.09,High P/B
+GRASIM,Grasim Industries Ltd,Industrials,2024,478951.82,601673.21,79.35,5.68,15.23,0.98,High P/E
+HAL,Hindustan Aeronautics Ltd,Industrials,2024,2643616.86,3140281.78,71.89,3.65,8.76,2.77,High P/E
+HAVELLS,Havells India Ltd,Industrials,2024,2521508.87,2620805.22,45.41,14.08,30.73,2.6,High P/B; High EV/EBITDA
+HCLTECH,HCL Technologies Ltd,Information Technology,2024,412593.29,461362.25,63.63,5.44,31.21,1.99,High P/E; High EV/EBITDA
+HDFCLIFE,HDFC Life Insurance Company Ltd,Financials,2024,47027.6,42921.31,50.59,11.28,31.63,3.22,High P/E; High P/B; High EV/EBITDA
+HEROMOTOCO,"Hero MotoCorp Ltd
+",Consumer Discretionary,2024,1593400.88,1475343.49,53.86,12.6,28.27,1.91,High P/E; High P/B
+HINDALCO,Hindalco Industries Ltd,Materials,2024,722281.1,656285.92,56.45,9.32,27.63,0.98,High P/E; High P/B
+HINDUNILVR,"Hindustan Unilever Ltd
+",Consumer Staples,2024,548890.59,587463.38,34.51,11.88,7.52,4.32,High P/B
+ICICIBANK,ICICI Bank Ltd,Financials,2024,1319221.86,1598760.1,25.76,6.2,38.28,3.43,High EV/EBITDA
+ICICIGI,ICICI Lombard General Insurance Company Ltd,Financials,2024,1271789.21,1382030.89,49.0,7.86,36.96,3.46,High EV/EBITDA
+ICICIPRULI,ICICI Prudential Life Insurance Company Ltd,Financials,2024,1596987.55,2014403.87,20.83,12.38,22.57,0.35,High P/B; Low Dividend Yield
+INDIGO,Interglobe Aviation Ltd,Consumer Discretionary,2024,1040632.92,1061542.29,76.23,7.87,24.64,4.27,High P/E
+INFY,Infosys Ltd,Information Technology,2024,1112279.92,1372029.68,35.99,8.97,36.7,4.1,High P/B; High EV/EBITDA
+IOC,"Indian Oil Corporation
+",Energy,2024,1418164.33,1786391.89,28.61,4.24,33.71,1.25,High EV/EBITDA
+IRCTC,Indian Railway Catering & Tourism Corporation Ltd,Consumer Discretionary,2024,1258520.29,1473943.68,60.44,5.74,32.47,1.08,High P/E; High EV/EBITDA
+JINDALSTEL,Jindal Steel & Power Ltd,Materials,2024,396587.97,478682.44,77.64,5.73,20.22,1.9,High P/E
+JIOFIN,Jio Financial Services Ltd,Financials,2024,1401774.99,1814281.53,34.24,9.91,26.41,3.09,High P/B
+JSWENERGY,JSW Energy Ltd,Energy,2024,110870.53,124622.6,24.79,9.88,35.95,1.25,High P/B; High EV/EBITDA
+JSWSTEEL,JSW Steel Ltd,Materials,2024,2612646.38,3187328.18,69.27,4.37,35.49,2.94,High P/E; High EV/EBITDA
+LICI,Life Insurance Corporation of India,Financials,2024,183583.67,205478.22,30.67,8.1,12.21,3.77,High P/B
+LODHA,Macrotech Developers Ltd,Real Estate,2024,1209919.99,1301112.44,51.95,7.65,34.33,4.05,High P/E; High EV/EBITDA
+LTIM,LTIMindtree Ltd,Information Technology,2024,1347046.9,1647384.23,64.52,2.38,18.9,4.43,High P/E
+MARUTI,Maruti Suzuki India Ltd,Consumer Discretionary,2024,1503863.63,1891991.87,20.78,8.26,29.97,1.78,High P/B
+MOTHERSON,Samvardhana Motherson International Ltd,Consumer Discretionary,2024,146151.16,161406.34,9.54,2.38,33.39,2.18,High EV/EBITDA
+NAUKRI,Info Edge (India) Ltd,Communication Services,2024,563824.44,544283.76,32.88,8.33,11.87,4.29,High P/B
+NESTLEIND,Nestle India Ltd,Consumer Staples,2024,1677775.19,1677279.88,54.96,14.34,15.49,3.85,High P/E; High P/B
+NHPC,"NHPC Ltd
+",Energy,2024,1740404.25,2103124.81,71.17,13.74,18.26,1.68,High P/E; High P/B
+NTPC,NTPC Ltd,Energy,2024,907823.11,1142814.16,30.8,5.24,37.12,0.06,High EV/EBITDA; Low Dividend Yield
+ONGC,Oil & Natural Gas Corpn Ltd,Energy,2024,390111.05,499988.49,18.15,10.36,11.72,1.11,High P/B
+PFC,Power Finance Corporation Ltd,Financials,2024,2011885.81,2014246.29,35.6,6.59,15.67,0.42,Low Dividend Yield
+PIDILITIND,Pidilite Industries Ltd,Materials,2024,162274.18,165749.2,36.12,12.3,5.36,1.01,High P/B
+PNB,Punjab National Bank,Financials,2024,1825925.6,2365495.49,19.29,10.91,23.64,1.32,High P/B
+POWERGRID,Power Grid Corporation of India Ltd,Energy,2024,372584.24,410018.95,64.39,5.1,23.07,3.09,High P/E
+RELIANCE,"Reliance Industries Ltd
+",Energy,2024,432472.71,545039.37,58.34,3.25,24.96,4.21,High P/E
+SBILIFE,SBI Life Insurance Company Ltd,Financials,2024,886097.71,1097553.71,69.98,9.48,31.04,1.62,High P/E; High P/B; High EV/EBITDA
+SBIN,State Bank of India,Financials,2024,2400436.05,2686824.35,54.93,2.72,21.53,0.42,High P/E; Low Dividend Yield
+SHRIRAMFIN,"Shriram Finance Ltd
+",Financials,2024,868933.47,1098024.4,68.53,7.91,28.82,1.86,High P/E
+SIEMENS,Siemens Ltd,Industrials,2024,1191331.95,1268446.56,33.32,9.25,30.88,3.69,High P/B; High EV/EBITDA
+TATACONSUM,Tata Consumer Products Ltd,Consumer Staples,2024,350543.35,387549.77,54.79,7.14,24.84,1.87,High P/E
+TATAMOTORS,Tata Motors Ltd,Consumer Discretionary,2024,1504106.64,1588737.42,67.07,0.93,15.35,3.65,High P/E
+TATAPOWER,"Tata Power Company Ltd
+",Energy,2024,1647269.48,1925345.06,14.5,3.48,12.02,0.49,Low Dividend Yield
+TATASTEEL,"Tata Steel Ltd
+",Materials,2024,369110.65,402972.23,48.97,9.23,38.87,1.0,High P/B; High EV/EBITDA
+TCS,Tata Consultancy Services Ltd,Information Technology,2024,461188.15,542230.13,78.69,6.08,29.94,1.62,High P/E
+TECHM,Tech Mahindra Ltd,Information Technology,2024,3021095.64,3131058.36,57.4,7.43,7.85,0.64,High P/E
+TITAN,"Titan Company Ltd
+",Consumer Discretionary,2024,1793769.72,2116401.21,10.13,10.51,21.0,3.1,High P/B
+TRENT,Trent Ltd,Consumer Discretionary,2024,571322.04,566293.08,8.65,11.82,34.65,3.46,High P/B; High EV/EBITDA
