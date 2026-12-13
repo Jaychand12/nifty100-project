@@ -1,5 +1,4 @@
 
-
 from pathlib import Path
 import sqlite3
 
@@ -66,6 +65,9 @@ PEER_METRICS = {
 
 def _latest_annual(df):
     """Return the latest valid annual row for each company."""
+    if df.empty or "year" not in df.columns:
+        return df.copy()
+
     df = df.copy()
 
     df["_period"] = pd.to_datetime(
@@ -142,81 +144,115 @@ def load_peer_data(db_path=DEFAULT_DB):
     )
 
     data = ratios[["company_id", "roe_pct"]].merge(
-        derived.drop(columns="year"),
+        derived.drop(columns="year", errors="ignore"),
         on="company_id",
         how="outer",
     )
 
-    data = data.merge(cagr, on="company_id", how="left")
+    # Keep one CAGR record per company.
+    if not cagr.empty:
+        cagr = cagr.drop_duplicates("company_id", keep="last")
 
-    data = data.merge(
-        peer_groups,
-        on="company_id",
-        how="inner",
-    )
+    data = data.merge(cagr, on="company_id", how="left")
+    data = data.merge(peer_groups, on="company_id", how="inner")
+
+    for metric in PEER_METRICS:
+        if metric in data.columns:
+            data[metric] = pd.to_numeric(
+                data[metric], errors="coerce"
+            )
 
     return data
+
+
 def calculate_peer_comparisons(data):
     """Calculate peer medians, percentile ranks, and benchmark values."""
     data = data.copy()
 
+    required = {"peer_group_name", "company_id", "is_benchmark"}
+    missing = required - set(data.columns)
+
+    if missing:
+        raise ValueError(
+            f"Missing required peer columns: {sorted(missing)}"
+        )
+
     for metric, definition in PEER_METRICS.items():
         if metric not in data.columns:
-            continue
+            data[metric] = pd.NA
 
         values = pd.to_numeric(data[metric], errors="coerce")
 
+        # Calculate median within each peer group.
         data[f"{metric}_peer_median"] = (
             values.groupby(data["peer_group_name"])
             .transform("median")
         )
 
-        data[f"{metric}_percentile"] = (
+        # Percentile: higher raw value means higher percentile.
+        percentile = (
             values.groupby(data["peer_group_name"])
             .rank(pct=True, method="average") * 100
         )
 
-        benchmark_values = data.loc[
-            data["is_benchmark"].eq(1),
-            ["peer_group_name", metric],
-        ].drop_duplicates("peer_group_name")
+        data[f"{metric}_percentile"] = percentile
 
-        benchmark_map = benchmark_values.set_index(
-            "peer_group_name"
-        )[metric]
+        # Benchmark value for the corresponding peer group.
+        benchmark_map = (
+            data.loc[
+                data["is_benchmark"].eq(1),
+                ["peer_group_name", metric],
+            ]
+            .dropna(subset=[metric])
+            .drop_duplicates("peer_group_name")
+            .set_index("peer_group_name")[metric]
+        )
 
         data[f"{metric}_benchmark"] = (
             data["peer_group_name"].map(benchmark_map)
         )
 
-        if not definition["higher_is_better"]:
-            data[f"{metric}_quality_percentile"] = (
-                100 - data[f"{metric}_percentile"]
-            )
+        # Quality percentile: invert metrics where lower is better.
+        if definition["higher_is_better"]:
+            quality = percentile
         else:
-            data[f"{metric}_quality_percentile"] = (
-                data[f"{metric}_percentile"]
-            )
+            quality = 100 - percentile
+
+        # Missing metric values must remain missing.
+        data[f"{metric}_quality_percentile"] = quality.where(
+            values.notna()
+        )
 
     return data
-def save_peer_comparisons(data, db_path=DEFAULT_DB):
-    """Persist peer comparison metrics into SQLite."""
 
+
+def save_peer_comparisons(data, db_path=DEFAULT_DB):
+    """Persist peer comparisons into the existing SQLite table."""
     records = []
 
-    for metric in PEER_METRICS:
-        for _, row in data.iterrows():
+    for _, row in data.iterrows():
+        for metric in PEER_METRICS:
+            value = row.get(metric)
+
+            if pd.isna(value):
+                value = None
+
+            median = row.get(f"{metric}_peer_median")
+            percentile = row.get(f"{metric}_percentile")
+            benchmark = row.get(f"{metric}_benchmark")
+            quality = row.get(f"{metric}_quality_percentile")
+
             records.append(
                 (
                     row["peer_group_name"],
                     row["company_id"],
                     int(row["is_benchmark"]),
                     metric,
-                    row.get(metric),
-                    row.get(f"{metric}_peer_median"),
-                    row.get(f"{metric}_percentile"),
-                    row.get(f"{metric}_benchmark"),
-                    row.get(f"{metric}_quality_percentile"),
+                    value,
+                    None if pd.isna(median) else float(median),
+                    None if pd.isna(percentile) else float(percentile),
+                    None if pd.isna(benchmark) else float(benchmark),
+                    None if pd.isna(quality) else float(quality),
                 )
             )
 
@@ -240,8 +276,11 @@ def save_peer_comparisons(data, db_path=DEFAULT_DB):
             )
         """)
 
+        # Remove old data to avoid stale peer memberships.
+        conn.execute("DELETE FROM peer_percentiles")
+
         conn.executemany("""
-            INSERT OR REPLACE INTO peer_percentiles (
+            INSERT INTO peer_percentiles (
                 peer_group_name,
                 company_id,
                 is_benchmark,
@@ -256,3 +295,12 @@ def save_peer_comparisons(data, db_path=DEFAULT_DB):
         """, records)
 
     return len(records)
+
+
+def run_peer_engine(db_path=DEFAULT_DB):
+    """Load, calculate, and persist peer analytics."""
+    data = load_peer_data(db_path)
+    comparisons = calculate_peer_comparisons(data)
+    saved = save_peer_comparisons(comparisons, db_path)
+
+    return comparisons, saved
