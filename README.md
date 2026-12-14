@@ -1,306 +1,313 @@
+# N100 Financial Intelligence Platform
 
+A Python-based financial data engineering and analytics platform designed to transform raw financial statements into structured, validated, and actionable financial intelligence for Nifty 100 companies.
 
-\# Nifty 100 Financial Intelligence Platform
+The platform combines ETL pipelines, financial KPI calculations, screening, peer benchmarking, sector analysis, cashflow intelligence, interactive dashboards, and automated reporting.
 
+![Project Architecture](docs/project-architecture.png)
 
+---
 
-A Python-based financial data engineering and analytics project focused on collecting, cleaning, validating, storing, and analyzing financial information for Nifty 100 companies.
+## Project Overview
 
+The N100 Financial Intelligence Platform provides an integrated workflow for processing financial datasets and analyzing company fundamentals.
 
+It aims to simplify financial research by combining data quality validation, financial analytics, and reporting into one application.
 
-\## Project Overview
+### Objectives
 
+- Build a reproducible financial ETL pipeline.
+- Clean, validate, and audit financial datasets.
+- Preserve traceability of duplicate and conflicting records.
+- Store structured financial data in SQLite.
+- Calculate financial ratios, growth metrics, and health indicators.
+- Support company screening and peer benchmarking.
+- Analyze sector performance and capital allocation.
+- Generate downloadable financial intelligence reports.
 
+---
 
-This project transforms raw financial Excel datasets into structured, quality-checked data stored in SQLite. It includes ETL pipelines, data quality audits, financial analysis, and reporting components.
+## Key Features
 
+### 1. Financial Data Engineering
 
+- ETL pipeline for financial datasets.
+- Data normalization and validation.
+- Duplicate and conflicting-record identification.
+- Financial statement reconciliation.
+- SQLite-based analytical storage.
+- Data quality audit and review workflows.
 
-\## Objectives
+### 2. Financial Analytics
 
+- Profitability ratios.
+- Liquidity and leverage indicators.
+- Efficiency ratios.
+- CAGR and historical growth analysis.
+- Cashflow quality assessment.
+- Capital allocation analysis.
+- Company health scoring.
+- Sector health summaries.
 
+### 3. Financial Screener
 
-\- Build a reproducible ETL pipeline.
+- Configurable financial screening criteria.
+- Quality and growth-based company selection.
+- Debt-conscious screening.
+- Cashflow-based screening.
+- Operational efficiency screening.
+- Balanced financial screening presets.
 
-\- Clean and audit financial datasets.
+### 4. Peer and Sector Analysis
 
-\- Identify duplicate and conflicting financial records.
+- Peer-group benchmarking.
+- Percentile comparisons.
+- Company versus peer metrics.
+- Sector-level health analysis.
+- Interactive financial visualizations.
 
-\- Store structured financial data in SQLite.
+### 5. Cashflow Intelligence
 
-\- Support financial analysis and visualization.
+- Operating cashflow analysis.
+- Free cashflow assessment.
+- Capital expenditure analysis.
+- Cashflow quality classification.
+- Distress indicators.
+- Capital allocation patterns.
+- Historical allocation changes.
 
-\- Maintain traceability of source data and quality issues.
+### 6. Automated Reporting
 
+- Company financial PDF reports.
+- Sector analysis PDF reports.
+- Nifty 100 portfolio summary.
+- Cashflow intelligence Excel workbook.
+- Annual report references.
+- Downloadable dashboard outputs.
 
+---
 
-\## Tech Stack
+## Interactive Dashboard
 
+Built using Streamlit, the platform provides eight dashboard pages.
 
+| Page | Description |
+|---|---|
+| Home | Platform overview and financial insights |
+| Company Profile | Company-level financial KPIs and trends |
+| Screener | Configurable financial company screening |
+| Peer Comparison | Peer benchmarking and comparisons |
+| Trends | Historical financial performance |
+| Sector Analysis | Sector health and financial metrics |
+| Capital Allocation | Cashflow and capital allocation analysis |
+| Reports | Annual reports and generated report downloads |
 
-\- Python 3.13
+---
 
-\- Pandas
+## Technology Stack
 
-\- NumPy
+| Technology | Purpose |
+|---|---|
+| Python 3.13 | Core development |
+| Pandas | Data processing and analytics |
+| NumPy | Numerical calculations |
+| SQLite | Financial data storage |
+| OpenPyXL | Excel reporting |
+| Streamlit | Interactive dashboard |
+| Plotly | Interactive visualizations |
+| Matplotlib | Charts and analytics |
+| ReportLab | PDF report generation |
+| Pytest | Automated testing |
 
-\- SQLite
+---
 
-\- OpenPyXL
-
-\- Streamlit
-
-\- Plotly
-
-\- Matplotlib
-
-\- ReportLab
-
-\- Pytest
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 nifty100-project/
-
+│
+├── config/
+│   └── screener_config.yaml
+│
 ├── data/
-
 │   ├── raw/
-
 │   └── processed/
-
 │       ├── curated/
-
 │       └── review/
-
+│
 ├── db/
-
-├── reports/
-
+│   └── nifty100.db
+│
+├── docs/
+│   └── project-architecture.png
+│
+├── output/
+│   ├── company_reports/
+│   ├── sector_reports/
+│   ├── cashflow_intelligence.xlsx
+│   └── nifty100_portfolio_summary.pdf
+│
+├── pages/
+│   ├── 01_home.py
+│   ├── 02_profile.py
+│   ├── 03_screener.py
+│   ├── 04_peers.py
+│   ├── 05_trends.py
+│   ├── 06_sectors.py
+│   ├── 07_capital.py
+│   └── 08_reports.py
+│
 ├── src/
-
-│   ├── etl/
-
-│   ├── db/
-
+│   ├── analytics/
 │   ├── dashboard/
-
-│   └── api/
-
+│   ├── db/
+│   ├── etl/
+│   ├── nlp/
+│   ├── reports/
+│   ├── screener/
+│   └── visualization/
+│
 ├── tests/
-
+│   ├── etl/
+│   └── analytics tests
+│
 ├── requirements.txt
-
-├── Makefile
-
+├── .gitignore
 └── README.md
-
 ```
 
+---
 
+## Installation
 
-\## Data Engineering
+### Prerequisites
 
+- Python 3.13
+- Git
 
-
-The project processes financial datasets covering:
-
-
-
-\- Company information
-
-\- Balance sheets
-
-\- Cash flows
-
-\- Profit and loss statements
-
-\- Financial ratios
-
-\- Market capitalization
-
-\- Stock prices
-
-\- Peer groups
-
-\- Sector information
-
-\- Company documents
-
-
-
-\### Data Quality
-
-
-
-The pipeline includes:
-
-
-
-\- Exact duplicate detection
-
-\- Conflicting-record identification
-
-\- Business-key validation
-
-\- Source data consistency checks
-
-\- Financial ratio audits
-
-\- Operating margin validation
-
-\- Cash flow anomaly investigation
-
-
-
-Conflicting records are preserved for review rather than silently overwritten.
-
-
-
-\## Database
-
-
-
-SQLite is used to store structured financial datasets and support analytical queries.
-
-
-
-Database integrity and data loading are validated through automated tests.
-
-
-
-\## Installation
-
-
-
-Clone the repository:
-
-
+### Clone the Repository
 
 ```bash
-
 git clone https://github.com/Jaychand12/nifty100-project.git
-
 cd nifty100-project
-
 ```
 
-
-
-Create a virtual environment:
-
-
+### Create a Virtual Environment
 
 ```bash
-
 python -m venv .venv
-
 ```
 
-
-
-Activate it on Windows:
-
-
+### Activate on Windows
 
 ```powershell
-
-.venv\\Scripts\\Activate.ps1
-
+.venv\Scripts\Activate.ps1
 ```
 
-
-
-Install dependencies:
-
-
+### Install Dependencies
 
 ```bash
-
 python -m pip install -r requirements.txt
-
 ```
 
+---
 
+## Running the Dashboard
 
-\## Running Tests
-
-
+Start the Streamlit application:
 
 ```bash
-
-python -m pytest tests -v
-
+python -m streamlit run src/dashboard/app.py
 ```
 
+Streamlit will display a local URL in the terminal. Open that URL in your browser.
 
+---
 
-\## Data Privacy
+## Running Automated Tests
 
+Execute the complete test suite:
 
+```bash
+python -m pytest
+```
 
-Raw source datasets, local databases, and generated review exports are excluded from Git through `.gitignore`.
+Run tests with detailed output:
 
+```bash
+python -m pytest tests -v
+```
 
+### Current Validation
 
-Users must supply their own permitted source datasets to reproduce the complete pipeline.
+- **122 automated tests passed**
+- Zero test failures in the latest full test run.
+- Dashboard pages manually verified.
+- PDF and Excel reporting workflows generated and verified.
 
+---
 
+## Generated Reports
 
-\## Project Status
+The platform generates financial intelligence outputs under the `output/` directory.
 
+| Output | Description |
+|---|---|
+| Company Reports | Individual company financial PDF reports |
+| Sector Reports | Sector-level PDF analysis |
+| Portfolio Summary | Nifty 100 portfolio summary PDF |
+| Cashflow Intelligence | Excel workbook with cashflow and capital allocation analysis |
+| Cashflow Distress | CSV export of identified distress signals |
+| Valuation Summary | Excel-based valuation screening output |
+| Valuation Flags | CSV-based valuation screening output |
 
+Generated outputs are local artifacts and are not committed to the repository.
 
-Active development.
+---
 
+## Data Quality and Validation
 
+The platform includes:
 
-\## Disclaimer
+- Exact duplicate detection.
+- Conflicting-record identification.
+- Business-key validation.
+- Source consistency checks.
+- Financial ratio validation.
+- Operating margin audits.
+- Balance sheet reconciliation.
+- Cashflow anomaly investigation.
 
+Conflicting financial records are preserved for review rather than silently overwritten.
 
+---
 
-This project is intended for educational, research, and analytical purposes. It does not constitute investment advice or a recommenda## Project Architecture
+## Data Privacy and Reproducibility
 
+Raw financial datasets, local databases, and generated outputs are excluded from Git.
 
+Users must provide their own permitted source datasets to reproduce the complete data pipeline.
 
-!\[Project Architecture](docs/project-architecture.png)tion to buy or sell securities.
+The exact analytical coverage may vary depending on the available financial statements and source data.
 
+---
 
-## Sprint 4 — Dashboard and Valuation
+## Project Status
 
-### Interactive Dashboard
+**Version 1.0 — Implementation and validation milestone**
 
-The platform provides an interactive Streamlit dashboard with eight screens:
+The platform includes ETL, financial analytics, screening, peer benchmarking, dashboard visualization, cashflow intelligence, and automated reporting.
 
-1. Home — Platform overview and key financial insights.
-2. Company Profile — Financial KPIs, trends, and company analysis.
-3. Screener — Filter companies using configurable financial criteria.
-4. Peer Comparison — Compare companies against peer groups and benchmarks.
-5. Trends — Explore historical financial performance.
-6. Sector Analysis — Analyze sector health and financial metrics.
-7. Capital Allocation — Review cash flows, dividends, and capital structure.
-8. Annual Reports — Browse available annual report references.
+The latest automated test run completed successfully with 122 passing tests.
 
-### Valuation Engine
+Further improvements may include expanded data coverage, additional test coverage for report generators, enhanced documentation, and reproducible deployment workflows.
 
-Implemented `src/analytics/valuation.py` to generate valuation screening outputs.
+---
 
-Generated files:
+## Disclaimer
 
-- `output/valuation_summary.xlsx`
-- `output/valuation_flags.csv`
+This project is intended for educational, research, and analytical purposes only.
 
-The screening engine evaluates available valuation multiples and dividend yield using configurable threshold logic.
+It does not constitute financial advice or a recommendation to buy, sell, or hold any security.
 
-### Validation
-
-- Full automated test suite: 122 passed.
-- Valuation Excel export verified.
-- Valuation CSV export verified.
-- Streamlit dashboard pages implemented and tested interactively.
-
+Financial metrics and screening outputs should be independently verified before making investment decisions.
