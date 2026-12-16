@@ -192,6 +192,37 @@ def generate_sector_report(sector_name, sector_df):
     return pdf_path
 
 
+def generate_utilities_report():
+    df = load_sector_data()
+
+    utilities_df = df[
+        df["broad_sector"].eq("Energy")
+        & df["company_id"].isin([
+            "ADANIENSOL",
+            "ADANIPOWER",
+            "JSWENERGY",
+            "NHPC",
+            "NTPC",
+            "TATAPOWER",
+        ])
+    ].copy()
+
+    if utilities_df.empty:
+        raise ValueError(
+            "No Power & Utilities companies found."
+        )
+
+    generate_sector_report(
+        "Utilities",
+        utilities_df,
+    )
+
+    print(
+        "Utilities report generated for",
+        utilities_df["company_id"].nunique(),
+        "companies.",
+    )
+
 def generate_all_sector_reports():
     df = load_sector_data()
 
@@ -218,3 +249,4 @@ def generate_all_sector_reports():
 
 if __name__ == "__main__":
     generate_all_sector_reports()
+    generate_utilities_report()
