@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "N100 Financial Intelligence API",
+    "description": "Postman collection for testing N100 Financial Intelligence Platform endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "List Companies",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/companies"
+          }
+        },
+        {
+          "name": "Company Profile - TCS",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/companies/TCS"
+          }
+        },
+        {
+          "name": "Company Profit Loss - TCS",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/companies/TCS/profit-loss"
+          }
+        },
+        {
+          "name": "Company Balance Sheet - TCS",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/companies/TCS/balance-sheet"
+          }
+        },
+        {
+          "name": "Company Cash Flow - TCS",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/companies/TCS/cash-flow"
+          }
+        },
+        {
+          "name": "Company Ratios - TCS",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/companies/TCS/ratios"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Screener",
+      "item": [
+        {
+          "name": "Screener Filters",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/screener?roe_min=20"
+          }
+        },
+        {
+          "name": "Screener Presets",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/screener/presets"
+          }
+        },
+        {
+          "name": "Quality Compounder Preset",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/screener/preset/quality_compounder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sectors",
+      "item": [
+        {
+          "name": "List Sectors",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/sectors"
+          }
+        },
+        {
+          "name": "Financials Sector",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/sectors/Financials"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Peers",
+      "item": [
+        {
+          "name": "Peer Groups",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/peers"
+          }
+        },
+        {
+          "name": "Automobiles Peer Group",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/peers/Automobiles"
+          }
+        },
+        {
+          "name": "TCS Peer Comparison",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/peers/company/TCS"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Market Cap",
+      "item": [
+        {
+          "name": "Market Cap Ranking",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/market-cap?year=2023&limit=5"
+          }
+        },
+        {
+          "name": "TCS Market Cap History",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/market-cap/TCS"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "item": [
+        {
+          "name": "Portfolio Statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/portfolio/statistics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "List Annual Reports",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/documents?limit=100"
+          }
+        },
+        {
+          "name": "ABB Annual Report",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/documents/1"
+          }
+        }
+      ]
+    }
+  ]
+}

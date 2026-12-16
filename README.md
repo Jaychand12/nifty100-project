@@ -240,7 +240,7 @@ python -m pytest tests -v
 
 ### Current Validation
 
-- **122 automated tests passed**
+- **137 automated tests passed**
 - Zero test failures in the latest full test run.
 - Dashboard pages manually verified.
 - PDF and Excel reporting workflows generated and verified.
@@ -298,7 +298,7 @@ The exact analytical coverage may vary depending on the available financial stat
 
 The platform includes ETL, financial analytics, screening, peer benchmarking, dashboard visualization, cashflow intelligence, and automated reporting.
 
-The latest automated test run completed successfully with 122 passing tests.
+The latest automated test run completed successfully with 137 passing tests.
 
 Further improvements may include expanded data coverage, additional test coverage for report generators, enhanced documentation, and reproducible deployment workflows.
 
@@ -311,3 +311,4 @@ This project is intended for educational, research, and analytical purposes only
 It does not constitute financial advice or a recommendation to buy, sell, or hold any security.
 
 Financial metrics and screening outputs should be independently verified before making investment decisions.
+
