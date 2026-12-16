@@ -186,3 +186,261 @@ def export_all_radar_charts(data=None, output_dir=None):
             skipped.append(company_id)
 
     return exported, skipped
+
+
+def load_sector_radar_data(db_path=None):
+    """Load the latest KPI values and sector classifications for all companies."""
+    import sqlite3
+
+    database = Path(db_path) if db_path else ROOT / "db" / "nifty100.db"
+
+    with sqlite3.connect(database) as conn:
+        sectors = pd.read_sql_query(
+            """
+            SELECT company_id, broad_sector
+            FROM sectors
+            """,
+            conn,
+        )
+
+        derived = pd.read_sql_query(
+            """
+            SELECT
+                company_id,
+                year,
+                return_on_capital_employed_pct,
+                net_profit_margin_pct,
+                operating_profit_margin_pct,
+                debt_to_equity,
+                interest_coverage,
+                asset_turnover,
+                free_cash_flow_cr
+            FROM derived_kpis
+            """,
+            conn,
+        )
+
+        ratios = pd.read_sql_query(
+            """
+            SELECT company_id, year, return_on_equity_pct
+            FROM financial_ratios
+            """,
+            conn,
+        )
+
+    if derived.empty:
+        raise ValueError("No derived KPI data available")
+
+    # Normalize company IDs before merging.
+    for frame in (sectors, derived, ratios):
+        frame["company_id"] = (
+            frame["company_id"].astype(str).str.strip().str.upper()
+        )
+
+    # Convert year values into sortable year numbers.
+    for frame in (derived, ratios):
+        year_text = frame["year"].astype(str)
+
+        numeric_year = pd.to_numeric(
+            year_text, errors="coerce"
+        )
+
+        parsed_year = pd.to_datetime(
+            year_text, errors="coerce"
+        ).dt.year
+
+        frame["_year_sort"] = numeric_year.fillna(parsed_year)
+
+        frame.dropna(subset=["_year_sort"], inplace=True)
+        frame.sort_values("_year_sort", inplace=True)
+        frame.drop_duplicates("company_id", keep="last", inplace=True)
+
+    # Rename ROE so it does not conflict with derived KPI columns.
+    ratios = ratios.rename(
+        columns={"return_on_equity_pct": "roe_pct"}
+    )
+
+    # Merge sector information with the latest derived KPIs.
+    data = sectors.merge(
+        derived.drop(columns=["year", "_year_sort"]),
+        on="company_id",
+        how="left",
+    )
+
+    # Add ROE from the financial_ratios table.
+    data = data.merge(
+        ratios[["company_id", "roe_pct"]],
+        on="company_id",
+        how="left",
+    )
+
+    return data
+
+
+def create_sector_radar_chart(company_id, data=None):
+    """Create a company-vs-sector quality percentile radar chart."""
+
+    if data is None:
+        data = load_sector_radar_data()
+
+    company_id = str(company_id).strip().upper()
+
+    data = data.copy()
+    data["company_id"] = (
+        data["company_id"].astype(str).str.strip().str.upper()
+    )
+
+    company = data[data["company_id"] == company_id]
+
+    if company.empty:
+        raise ValueError(f"Company not found: {company_id}")
+
+    row = company.iloc[0]
+    sector = row["broad_sector"]
+
+    metric_columns = {
+        "ROE": "roe_pct",
+        "ROCE": "return_on_capital_employed_pct",
+        "Net Profit Margin": "net_profit_margin_pct",
+        "Operating Margin": "operating_profit_margin_pct",
+        "Debt Quality": "debt_to_equity",
+        "Interest Coverage": "interest_coverage",
+        "Asset Turnover": "asset_turnover",
+        "Free Cash Flow": "free_cash_flow_cr",
+    }
+
+    lower_is_better = {"debt_to_equity"}
+
+    sector_data = data[data["broad_sector"] == sector]
+
+    labels = []
+    company_values = []
+    sector_values = []
+
+    for label, column in metric_columns.items():
+        if column not in data.columns:
+            continue
+
+        values = pd.to_numeric(
+            sector_data[column], errors="coerce"
+        ).dropna()
+
+        company_value = pd.to_numeric(
+            pd.Series([row[column]]), errors="coerce"
+        ).iloc[0]
+
+        if pd.isna(company_value) or len(values) < 2:
+            continue
+
+        # Rank all companies in this sector.
+        ranks = values.rank(pct=True, method="average") * 100
+
+        # Find this company's rank using its company ID.
+        company_rank = None
+
+        for idx, sector_row in sector_data.iterrows():
+            if sector_row["company_id"] == company_id:
+                if idx in ranks.index:
+                    company_rank = float(ranks.loc[idx])
+                break
+
+        if company_rank is None:
+            continue
+
+        if label in lower_is_better:
+            company_rank = 100 - company_rank
+
+        labels.append(label)
+        company_values.append(company_rank)
+
+        # The sector median is the 50th percentile reference.
+        sector_values.append(50.0)
+
+    if len(labels) < 3:
+        raise ValueError(
+            f"Insufficient sector KPI coverage for {company_id}"
+        )
+
+    fig = go.Figure()
+
+    fig.add_trace(
+        go.Scatterpolar(
+            r=company_values,
+            theta=labels,
+            fill="toself",
+            name=company_id,
+        )
+    )
+
+    fig.add_trace(
+        go.Scatterpolar(
+            r=sector_values,
+            theta=labels,
+            mode="lines",
+            name=f"{sector} Sector Median Reference",
+            line=dict(dash="dash", width=2),
+        )
+    )
+
+    fig.update_layout(
+        title=f"{company_id} — Sector Quality Radar",
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[0, 100],
+            )
+        ),
+        showlegend=True,
+        template="plotly_white",
+    )
+
+    return fig
+
+def export_missing_sector_radar_charts(output_dir=None):
+    """Export sector-based radar charts only for companies without charts."""
+
+    data = load_sector_radar_data()
+
+    output_dir = Path(output_dir) if output_dir else RADAR_OUTPUT
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    existing = {
+        path.name.replace("_radar.png", "").upper()
+        for path in output_dir.glob("*_radar.png")
+    }
+
+    exported = []
+    skipped = []
+
+    for company_id in sorted(data["company_id"].dropna().unique()):
+        company_id = str(company_id).strip().upper()
+
+        # Preserve existing peer radar charts.
+        if company_id in existing:
+            continue
+
+        try:
+            fig = create_sector_radar_chart(company_id, data)
+
+            output_path = output_dir / f"{company_id}_radar.png"
+
+            fig.write_image(
+                str(output_path),
+                width=1200,
+                height=900,
+            )
+
+            exported.append(company_id)
+
+        except ValueError as error:
+            skipped.append((company_id, str(error)))
+
+    print(f"New charts exported: {len(exported)}")
+    print(f"Companies skipped: {len(skipped)}")
+
+    if skipped:
+        print("Skipped companies:")
+        for company_id, reason in skipped:
+            print(f"{company_id}: {reason}")
+
+    return exported, skipped
