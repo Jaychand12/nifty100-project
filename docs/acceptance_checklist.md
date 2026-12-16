@@ -8,21 +8,20 @@
 
 ## 1. Data Engineering — Sprint 1
 
-- [ ] D-01: SQLite database (`nifty100.db`) created and populated.
+- [ ] D-01: SQLite database (`db/nifty100.db`) created and populated.
 - [ ] D-02: `load_audit.csv` generated and verified.
 - [ ] D-03: `validation_failures.csv` generated and reviewed.
 - [ ] D-04: `exploratory_queries.sql` created and queries executed successfully.
 
 ## 2. Financial Analytics — Sprint 2
-
-- [ ] D-05: `financial_ratios` table populated and verified.
+- [ ] D-05: `financial_ratios` table populated and verified in `db/nifty100.db`.
 - [ ] D-06: `capital_allocation.csv` generated and validated.
 
 ## 3. Screener and Peer Analysis — Sprint 3
 
 - [ ] D-07: `screener_output.xlsx` generated with six presets.
 - [ ] D-08: `screener_config.yaml` available and validated.
-- [ ] D-09: Peer comparison Excel workbook generated.
+- [ ] D-09: Peer comparison Excel workbook generated (`reports/peer_comparison.xlsx`).
 - [ ] D-10: Radar charts generated for all 100 companies.
 
 ## 4. Dashboard and Valuation — Sprint 4
@@ -35,10 +34,9 @@
 - [ ] D-13: `cashflow_intelligence.xlsx` generated and verified.
 - [ ] D-14: `pros_cons_generated.csv` generated.
 - [ ] D-15: `analysis_parsed.csv` generated.
-- [ ] D-16: Company PDF tear sheets generated.
-- [ ] D-17: Eleven sector PDF reports generated.
-- [ ] D-18: Portfolio summary PDF generated.
-
+- [ ] D-16: 100 company PDF tear sheets generated (`output/company_reports/`).
+- [ ] D-17: Eleven sector PDF reports generated (`output/sector_reports/`).
+- [ ] D-18: Portfolio summary PDF generated (`output/nifty100_portfolio_summary.pdf`).
 ## 6. Advanced Analytics and API — Sprint 6
 
 - [ ] D-19: `cluster_labels.csv` generated for all 100 companies.
@@ -49,17 +47,18 @@
 
 ## 7. Technical Validation
 
-- [ ] Complete automated test suite executed.
-- [ ] All tests pass with zero failures.
-- [ ] API health endpoint responds successfully.
-- [ ] Representative API endpoints return HTTP 200.
-- [ ] Dashboard launches successfully.
-- [ ] Generated Excel workbooks open successfully.
-- [ ] Generated PDF reports exist and are readable.
-- [ ] Data quality issues reviewed and documented.
-- [ ] Git repository contains the required source code and documentation.
-- [ ] Final project files and deliverable paths reviewed.
+## 7. Technical Validation
 
+- [x] Complete automated test suite executed.
+- [x] All 137 tests pass with zero failures.
+- [x] API health endpoint responds successfully.
+- [x] Representative API endpoints return HTTP 200.
+- [x] Dashboard launches successfully.
+- [x] Generated Excel workbooks open successfully.
+- [x] Generated PDF reports open successfully.
+- [x] Data quality issues reviewed and documented.
+- [x] Git repository contains the required source code and documentation.
+- [ ] Final project files and deliverable paths reviewed.
 ## 8. Important Data and Usage Notes
 
 1. Monetary values are represented in INR Crore where applicable.
@@ -71,15 +70,15 @@
 
 ## 9. Final Acceptance
 
+## 9. Final Acceptance
+
 **Project:** N100 Financial Intelligence Platform
+
+**Project Version:** 1.0.0
 
 **Database:** `db/nifty100.db`
 
 **API Version:** 1.0.0
-
-**Automated Tests:** 137 passed in the latest recorded run.
-
-**Acceptance Status:** Pending final verification and reviewer sign-off.
 
 **Automated Tests:** 137 passed, 0 failed.
 
@@ -90,6 +89,12 @@
 **Sector Reports:** 11 generated.
 
 **API Endpoints:** 21 registered.
+
+**Excel Workbooks:** 4 major workbooks opened and verified.
+
+**PDF Reports:** 114 PDFs opened and verified.
+
+**Acceptance Status:** Pending final project verification and reviewer sign-off.
 
 **Reviewed By:** __________________________
 
